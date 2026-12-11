@@ -1,6 +1,8 @@
+import 'package:cine_book/models/onboarding_slide.dart';
 import 'package:cine_book/pages/signin_page.dart';
 import 'package:cine_book/theme/app_colors.dart';
 import 'package:cine_book/widgets/button_widget.dart';
+import 'package:cine_book/widgets/wordmark.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OnboardingPage extends StatefulWidget {
@@ -12,21 +14,21 @@ class OnboardingPage extends StatefulWidget {
 
 class _OnboardingPageState extends State<OnboardingPage> {
   static const _slides = [
-    _Slide(
+    OnboardingSlide(
       icon: Icons.movie_filter_outlined,
       title: 'Book in seconds',
       body:
           'Pick a movie, choose your showtime and lock in the best seats '
           'before they are gone.',
     ),
-    _Slide(
+    OnboardingSlide(
       icon: Icons.event_seat_outlined,
       title: 'Your seats, your crew',
       body:
           'Save favourite seats and invite friends to book the same row, '
           'all from one screen.',
     ),
-    _Slide(
+    OnboardingSlide(
       icon: Icons.confirmation_number_outlined,
       title: 'Never lose a ticket',
       body:
@@ -75,7 +77,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
               padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
               child: Row(
                 children: [
-                  const _Wordmark(),
+                  const Wordmark(),
                   const Spacer(),
                   TextButton(
                     onPressed: _finish,
@@ -134,18 +136,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 }
 
-class _Slide {
-  const _Slide({required this.icon, required this.title, required this.body});
-
-  final IconData icon;
-  final String title;
-  final String body;
-}
-
 class _SlideView extends StatelessWidget {
   const _SlideView({required this.slide});
 
-  final _Slide slide;
+  final OnboardingSlide slide;
 
   @override
   Widget build(BuildContext context) {
@@ -194,29 +188,6 @@ class _SlideView extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _Wordmark extends StatelessWidget {
-  const _Wordmark();
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(width: 2, height: 14, color: AppColors.accent),
-        const SizedBox(width: 10),
-        const Text(
-          'CINEBOOK',
-          style: TextStyle(
-            color: AppColors.text,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-            letterSpacing: 2.88,
-          ),
-        ),
-      ],
     );
   }
 }

@@ -6,6 +6,7 @@ import 'package:cine_book/widgets/button_widget.dart';
 import 'package:cine_book/widgets/outline_button_widget.dart';
 import 'package:cine_book/widgets/text_button_widget.dart';
 import 'package:cine_book/widgets/text_field_widget.dart';
+import 'package:cine_book/widgets/wordmark.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SigninPage extends StatefulWidget {
@@ -51,7 +52,7 @@ class _SigninPageState extends State<SigninPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const _Wordmark(),
+                    const Wordmark(),
                     const SizedBox(height: 24),
                     const Text(
                       'Welcome back',
@@ -134,29 +135,6 @@ class _SigninPageState extends State<SigninPage> {
           ],
         ),
       ),
-    );
-  }
-}
-
-class _Wordmark extends StatelessWidget {
-  const _Wordmark();
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(width: 2, height: 14, color: AppColors.accent),
-        const SizedBox(width: 10),
-        const Text(
-          'CINEBOOK',
-          style: TextStyle(
-            color: AppColors.text,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-            letterSpacing: 2.88,
-          ),
-        ),
-      ],
     );
   }
 }
