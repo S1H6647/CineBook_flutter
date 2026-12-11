@@ -38,6 +38,10 @@ class _SigninPageState extends State<SigninPage> {
     setState(() {});
     if (!valid) return;
     // TODO: wire up sign-in API.
+    _openDashboard();
+  }
+
+  void _openDashboard() {
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => const DashboardPage()),
       (_) => false,
@@ -92,12 +96,7 @@ class _SigninPageState extends State<SigninPage> {
                     const SizedBox(height: 14),
                     AppOutlineButton(
                       label: 'Continue as guest',
-                      onPressed: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const DashboardPage(),
-                        ),
-                      ),
+                      onPressed: _openDashboard,
                     ),
                   ],
                 ),

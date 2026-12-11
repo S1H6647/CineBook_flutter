@@ -56,7 +56,14 @@ class _SignupPageState extends State<SignupPage> {
         scrolledUnderElevation: 0,
         centerTitle: true,
         toolbarHeight: 88,
-        automaticallyImplyLeading: false,
+        leading: IconButton(
+          onPressed: () => Navigator.pop(context),
+          icon: const Icon(
+            Icons.arrow_back_ios_new,
+            size: 18,
+            color: AppColors.text,
+          ),
+        ),
         title: const Column(
           children: [
             Text(
