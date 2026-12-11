@@ -1,3 +1,4 @@
+import 'package:cine_book/pages/dashboard_page.dart';
 import 'package:cine_book/theme/app_colors.dart';
 import 'package:cine_book/theme/app_text_styles.dart';
 import 'package:cine_book/models/signup_model.dart';
@@ -39,6 +40,10 @@ class _SignupPageState extends State<SignupPage> {
     setState(() {});
     if (!valid) return;
     // TODO: wire up sign-up API.
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => DashboardPage()),
+      (_) => false,
+    );
   }
 
   @override
@@ -51,14 +56,7 @@ class _SignupPageState extends State<SignupPage> {
         scrolledUnderElevation: 0,
         centerTitle: true,
         toolbarHeight: 88,
-        leading: IconButton(
-          onPressed: () => Navigator.pop(context),
-          icon: const Icon(
-            Icons.arrow_back_ios_new,
-            size: 18,
-            color: AppColors.text,
-          ),
-        ),
+        automaticallyImplyLeading: false,
         title: const Column(
           children: [
             Text(

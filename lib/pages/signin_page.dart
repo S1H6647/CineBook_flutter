@@ -38,6 +38,10 @@ class _SigninPageState extends State<SigninPage> {
     setState(() {});
     if (!valid) return;
     // TODO: wire up sign-in API.
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const DashboardPage()),
+      (_) => false,
+    );
   }
 
   @override
