@@ -1,5 +1,6 @@
 import 'package:cine_book/pages/dashboard_page.dart';
 import 'package:cine_book/theme/app_colors.dart';
+import 'package:cine_book/theme/app_text_styles.dart';
 import 'package:cine_book/models/signin_model.dart';
 import 'package:cine_book/pages/signup_page.dart';
 import 'package:cine_book/widgets/button_widget.dart';
@@ -56,21 +57,12 @@ class _SigninPageState extends State<SigninPage> {
                     const SizedBox(height: 24),
                     const Text(
                       'Welcome back',
-                      style: TextStyle(
-                        color: AppColors.text,
-                        fontSize: 26,
-                        fontWeight: FontWeight.w300,
-                        height: 35 / 26,
-                      ),
+                      style: AppTextStyles.display,
                     ),
                     const SizedBox(height: 12),
                     const Text(
                       'Log in to book seats, track movies and plan with friends.',
-                      style: TextStyle(
-                        color: AppColors.muted,
-                        fontSize: 14,
-                        height: 20 / 14,
-                      ),
+                      style: AppTextStyles.body,
                     ),
                     const SizedBox(height: 36),
                     AppTextField(
@@ -122,14 +114,14 @@ class _SigninPageState extends State<SigninPage> {
                         ),
                         child: const Text(
                           'Register',
-                          style: TextStyle(color: AppColors.text, fontSize: 14),
+                          style: AppTextStyles.link,
                         ),
                       ),
                     ),
                   ],
                 ),
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.muted, fontSize: 14),
+                style: AppTextStyles.body,
               ),
             ),
           ],
@@ -151,7 +143,7 @@ class _OrDivider extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 12),
           child: Text(
             'or',
-            style: TextStyle(color: AppColors.muted, fontSize: 13),
+            style: AppTextStyles.caption,
           ),
         ),
         const Expanded(child: Divider(color: AppColors.line, height: 1)),

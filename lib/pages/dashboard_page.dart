@@ -1,4 +1,5 @@
 import 'package:cine_book/theme/app_colors.dart';
+import 'package:cine_book/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
 class DashboardPage extends StatelessWidget {
@@ -26,15 +27,11 @@ class DashboardPage extends StatelessWidget {
           children: [
             Text(
               'Dashboard',
-              style: TextStyle(
-                color: AppColors.text,
-                fontSize: 22,
-                fontWeight: FontWeight.w400,
-              ),
+              style: AppTextStyles.appBarTitle,
             ),
             Text(
               'Subtitle',
-              style: TextStyle(color: AppColors.muted, fontSize: 13),
+              style: AppTextStyles.appBarSubtitle,
             ),
           ],
         ),

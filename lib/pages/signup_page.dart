@@ -1,4 +1,5 @@
 import 'package:cine_book/theme/app_colors.dart';
+import 'package:cine_book/theme/app_text_styles.dart';
 import 'package:cine_book/models/signup_model.dart';
 import 'package:cine_book/widgets/button_widget.dart';
 import 'package:cine_book/widgets/text_field_widget.dart';
@@ -62,15 +63,11 @@ class _SignupPageState extends State<SignupPage> {
           children: [
             Text(
               'Create account',
-              style: TextStyle(
-                color: AppColors.text,
-                fontSize: 22,
-                fontWeight: FontWeight.w400,
-              ),
+              style: AppTextStyles.appBarTitle,
             ),
             Text(
               'Subtitle',
-              style: TextStyle(color: AppColors.muted, fontSize: 13),
+              style: AppTextStyles.appBarSubtitle,
             ),
           ],
         ),
@@ -114,11 +111,7 @@ class _SignupPageState extends State<SignupPage> {
                     const SizedBox(height: 20),
                     const Text(
                       'We only store what we need: name, email and an optional phone number.',
-                      style: TextStyle(
-                        color: AppColors.muted,
-                        fontSize: 13,
-                        height: 18 / 13,
-                      ),
+                      style: AppTextStyles.caption,
                     ),
                     const SizedBox(height: 14),
                     AppButton(label: 'Create account', onPressed: _submit),
@@ -138,14 +131,14 @@ class _SignupPageState extends State<SignupPage> {
                         onTap: () => Navigator.pop(context),
                         child: const Text(
                           'Log in',
-                          style: TextStyle(color: AppColors.text, fontSize: 14),
+                          style: AppTextStyles.link,
                         ),
                       ),
                     ),
                   ],
                 ),
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.muted, fontSize: 14),
+                style: AppTextStyles.body,
               ),
             ),
           ],

@@ -1,6 +1,7 @@
 import 'package:cine_book/models/onboarding_slide.dart';
 import 'package:cine_book/pages/signin_page.dart';
 import 'package:cine_book/theme/app_colors.dart';
+import 'package:cine_book/theme/app_text_styles.dart';
 import 'package:cine_book/widgets/button_widget.dart';
 import 'package:cine_book/widgets/wordmark.dart';
 import 'package:material_ui/material_ui.dart';
@@ -169,22 +170,13 @@ class _SlideView extends StatelessWidget {
           Text(
             slide.title,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppColors.text,
-              fontSize: 26,
-              fontWeight: FontWeight.w300,
-              height: 35 / 26,
-            ),
+            style: AppTextStyles.display,
           ),
           const SizedBox(height: 14),
           Text(
             slide.body,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: AppColors.muted,
-              fontSize: 14,
-              height: 22 / 14,
-            ),
+            style: AppTextStyles.body,
           ),
         ],
       ),

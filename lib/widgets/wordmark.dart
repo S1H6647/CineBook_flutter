@@ -1,4 +1,5 @@
 import 'package:cine_book/theme/app_colors.dart';
+import 'package:cine_book/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Wordmark extends StatelessWidget {
@@ -10,14 +11,9 @@ class Wordmark extends StatelessWidget {
       children: [
         Container(width: 2, height: 14, color: AppColors.accent),
         const SizedBox(width: 10),
-        const Text(
+        Text(
           'CINEBOOK',
-          style: TextStyle(
-            color: AppColors.text,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-            letterSpacing: 2.88,
-          ),
+          style: AppTextStyles.wordmark,
         ),
       ],
     );

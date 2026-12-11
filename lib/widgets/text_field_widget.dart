@@ -1,4 +1,5 @@
 import 'package:cine_book/theme/app_colors.dart';
+import 'package:cine_book/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppTextField extends StatefulWidget {
@@ -42,16 +43,13 @@ class _AppTextFieldState extends State<AppTextField> {
                 controller: widget.controller,
                 obscureText: _obscured,
                 keyboardType: widget.keyboardType,
-                style: const TextStyle(color: AppColors.text, fontSize: 15),
+                style: AppTextStyles.field,
                 cursorColor: AppColors.accent,
                 decoration: InputDecoration(
                   isDense: true,
                   contentPadding: const EdgeInsets.symmetric(vertical: 16),
                   hintText: widget.hint,
-                  hintStyle: const TextStyle(
-                    color: AppColors.muted,
-                    fontSize: 15,
-                  ),
+                  hintStyle: AppTextStyles.fieldHint,
                   suffixIcon: widget.obscure
                       ? IconButton(
                           onPressed: () =>
@@ -85,7 +83,7 @@ class _AppTextFieldState extends State<AppTextField> {
             padding: const EdgeInsets.only(top: 8),
             child: Text(
               widget.error!,
-              style: const TextStyle(color: AppColors.error, fontSize: 12),
+              style: AppTextStyles.error,
             ),
           ),
       ],

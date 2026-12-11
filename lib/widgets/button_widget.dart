@@ -1,4 +1,5 @@
 import 'package:cine_book/theme/app_colors.dart';
+import 'package:cine_book/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppButton extends StatelessWidget {
@@ -16,7 +17,7 @@ class AppButton extends StatelessWidget {
         foregroundColor: AppColors.bg,
         elevation: 0,
         minimumSize: const Size.fromHeight(54),
-        textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+        textStyle: AppTextStyles.button,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
       ),
       child: Text(label),
