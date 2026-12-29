@@ -1,9 +1,9 @@
 import 'package:cine_book/models/onboarding_slide.dart';
 import 'package:cine_book/pages/signin_page.dart';
 import 'package:cine_book/theme/app_colors.dart';
-import 'package:cine_book/theme/app_text_styles.dart';
-import 'package:cine_book/widgets/button_widget.dart';
-import 'package:cine_book/widgets/wordmark.dart';
+import 'package:flutter/services.dart';
+import 'package:cine_book/widgets/onboarding/cinematic_poster_background.dart';
+import 'package:cine_book/widgets/onboarding/onboarding_components.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OnboardingPage extends StatefulWidget {
@@ -16,21 +16,16 @@ class OnboardingPage extends StatefulWidget {
 class _OnboardingPageState extends State<OnboardingPage> {
   static const _slides = [
     OnboardingSlide(
-      icon: Icons.movie_filter_outlined,
-      title: 'Book in seconds',
-      body:
-          'Pick a movie, choose your showtime and lock in the best seats '
-          'before they are gone.',
+      title: 'Welcome to CineBook',
+      body: 'Discover extraordinary movies, find your perfect seat, and experience cinema like never before.',
     ),
     OnboardingSlide(
-      icon: Icons.event_seat_outlined,
       title: 'Your seats, your crew',
       body:
           'Save favourite seats and invite friends to book the same row, '
           'all from one screen.',
     ),
     OnboardingSlide(
-      icon: Icons.confirmation_number_outlined,
       title: 'Never lose a ticket',
       body:
           'Every booking and ticket lives in one place, ready to show at '
@@ -58,6 +53,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
   void _next() {
     if (_isLast) {
       _finish();
+    } else if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.jumpToPage(_index + 1);
     } else {
       _controller.animateToPage(
         _index + 1,
@@ -69,65 +66,78 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.bg,
-      body: SafeArea(
-        child: Column(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(
+        statusBarColor: Colors.transparent,
+      ),
+      child: Scaffold(
+        backgroundColor: AppColors.bg,
+        body: Stack(
+          fit: StackFit.expand,
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 24, 16, 0),
-              child: Row(
-                children: [
-                  const Wordmark(),
-                  const Spacer(),
-                  TextButton(
-                    onPressed: _finish,
-                    style: TextButton.styleFrom(
-                      foregroundColor: AppColors.muted,
-                      textStyle: const TextStyle(fontSize: 14),
-                    ),
-                    child: const Text('Skip'),
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: PageView.builder(
-                controller: _controller,
-                itemCount: _slides.length,
-                onPageChanged: (i) => setState(() => _index = i),
-                itemBuilder: (_, i) => _SlideView(slide: _slides[i]),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      for (var i = 0; i < _slides.length; i++)
-                        AnimatedContainer(
-                          duration: const Duration(milliseconds: 250),
-                          margin: const EdgeInsets.symmetric(horizontal: 4),
-                          width: i == _index ? 22 : 6,
-                          height: 6,
-                          decoration: BoxDecoration(
-                            color: i == _index
-                                ? AppColors.accent
-                                : AppColors.line,
-                            borderRadius: BorderRadius.circular(3),
+            const CinematicPosterBackground(),
+            const OnboardingGradientOverlay(),
+            SafeArea(
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final compact =
+                      box.maxHeight < 600 ||
+                      MediaQuery.textScalerOf(context).scale(15) > 19;
+                  final logoSize = (box.maxHeight * .22).clamp(116.0, 200.0);
+                  return SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: box.maxHeight),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                right: 16,
+                                bottom: compact ? box.maxHeight * .13 : 32,
+                              ),
+                              child: TextButton(
+                                style: TextButton.styleFrom(
+                                  foregroundColor: AppColors.text,
+                                  backgroundColor: AppColors.bg.withValues(
+                                    alpha: .52,
+                                  ),
+                                  minimumSize: const Size(64, 48),
+                                ),
+                                onPressed: _finish,
+                                child: const Text('Skip'),
+                              ),
+                            ),
                           ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 28),
-                  AppButton(
-                    label: _isLast ? 'Get started' : 'Next',
-                    onPressed: _next,
-                  ),
-                ],
+                          SizedBox(
+                            height: compact ? 106 : logoSize,
+                            child: const OnboardingBrandLogo(),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 24),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                _buildSlides(),
+                                const SizedBox(height: 24),
+                                OnboardingPageIndicator(
+                                  index: _index,
+                                  count: _slides.length,
+                                ),
+                                const SizedBox(height: 28),
+                                OnboardingPrimaryButton(
+                                  onPressed: _next,
+                                  label: _index == 1 ? 'Next' : 'Get Started',
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                },
               ),
             ),
           ],
@@ -135,51 +145,35 @@ class _OnboardingPageState extends State<OnboardingPage> {
       ),
     );
   }
-}
 
-class _SlideView extends StatelessWidget {
-  const _SlideView({required this.slide});
-
-  final OnboardingSlide slide;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Center(
-            child: Container(
-              width: 180,
-              height: 180,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(32),
-                border: Border.all(color: AppColors.line),
-                gradient: const LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [Color(0x2255D9F5), Color(0x00090B18)],
-                ),
-              ),
-              child: Icon(slide.icon, size: 72, color: AppColors.accent),
+  // Reserve the tallest slide so swipes never move the logo or button.
+  Widget _buildSlides() => Stack(
+    children: [
+      ExcludeSemantics(
+        child: IgnorePointer(
+          child: Opacity(
+            opacity: 0,
+            child: Stack(
+              children: [
+                for (final slide in _slides) OnboardingContent(slide: slide),
+              ],
             ),
           ),
-          const SizedBox(height: 48),
-          Text(
-            slide.title,
-            textAlign: TextAlign.center,
-            style: AppTextStyles.display,
-          ),
-          const SizedBox(height: 14),
-          Text(
-            slide.body,
-            textAlign: TextAlign.center,
-            style: AppTextStyles.body,
-          ),
-        ],
+        ),
       ),
-    );
-  }
+      Positioned.fill(
+        child: PageView.builder(
+          controller: _controller,
+          itemCount: _slides.length,
+          onPageChanged: (i) => setState(() => _index = i),
+          itemBuilder: (_, i) => Align(
+            alignment: Alignment.bottomCenter,
+            child: OnboardingContent(
+              slide: _slides[i],
+            ),
+          ),
+        ),
+      ),
+    ],
+  );
 }
