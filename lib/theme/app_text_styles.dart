@@ -5,6 +5,22 @@ import 'package:material_ui/material_ui.dart';
 /// Use these directly as `style:` values.
 class AppTextStyles {
   const AppTextStyles._();
+  static const heading = TextStyle(
+    fontSize: 24,
+    height: 1.25,
+    fontWeight: FontWeight.w600,
+    color: AppColors.text,
+  );
+  static const section = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w600,
+    color: AppColors.text,
+  );
+  static const title = TextStyle(
+    fontSize: 14,
+    fontWeight: FontWeight.w500,
+    color: AppColors.text,
+  );
 
   static const appBarTitle = TextStyle(
     color: AppColors.text,
