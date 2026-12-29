@@ -1,4 +1,4 @@
-import 'package:cine_book/pages/dashboard_page.dart';
+import 'package:cine_book/pages/main_navigation_page.dart';
 import 'package:cine_book/theme/app_colors.dart';
 import 'package:cine_book/theme/app_text_styles.dart';
 import 'package:cine_book/models/signup_model.dart';
@@ -41,7 +41,12 @@ class _SignupPageState extends State<SignupPage> {
     if (!valid) return;
     // TODO: wire up sign-up API.
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(builder: (_) => DashboardPage()),
+      MaterialPageRoute(
+        builder: (_) => MainNavigationPage(
+          name: _model.name.trim(),
+          email: _model.email.trim(),
+        ),
+      ),
       (_) => false,
     );
   }

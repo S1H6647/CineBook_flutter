@@ -1,4 +1,4 @@
-import 'package:cine_book/pages/dashboard_page.dart';
+import 'package:cine_book/pages/main_navigation_page.dart';
 import 'package:cine_book/theme/app_colors.dart';
 import 'package:cine_book/theme/app_text_styles.dart';
 import 'package:cine_book/models/signin_model.dart';
@@ -38,12 +38,12 @@ class _SigninPageState extends State<SigninPage> {
     setState(() {});
     if (!valid) return;
     // TODO: wire up sign-in API.
-    _openDashboard();
+    _openDashboard(email: _model.email.trim());
   }
 
-  void _openDashboard() {
+  void _openDashboard({String? email}) {
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute(builder: (_) => const DashboardPage()),
+      MaterialPageRoute(builder: (_) => MainNavigationPage(email: email)),
       (_) => false,
     );
   }
