@@ -29,10 +29,6 @@ class _AppTextFieldState extends State<AppTextField> {
 
   @override
   Widget build(BuildContext context) {
-    const border = OutlineInputBorder(
-      borderRadius: BorderRadius.all(Radius.circular(14)),
-      borderSide: BorderSide.none,
-    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -51,9 +47,7 @@ class _AppTextFieldState extends State<AppTextField> {
                 cursorColor: AppColors.accent,
                 decoration: InputDecoration(
                   isDense: true,
-                  filled: true,
-                  fillColor: AppColors.card,
-                  contentPadding: const EdgeInsets.all(16),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 16),
                   hintText: widget.hint,
                   hintStyle: AppTextStyles.fieldHint,
                   suffixIcon: widget.obscure
@@ -69,14 +63,14 @@ class _AppTextFieldState extends State<AppTextField> {
                           ),
                         )
                       : null,
-                  enabledBorder: border.copyWith(
+                  enabledBorder: UnderlineInputBorder(
                     borderSide: BorderSide(
                       color: widget.error == null
                           ? AppColors.line
                           : AppColors.error,
                     ),
                   ),
-                  focusedBorder: border.copyWith(
+                  focusedBorder: const UnderlineInputBorder(
                     borderSide: BorderSide(color: AppColors.accent),
                   ),
                 ),
