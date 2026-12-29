@@ -1,3 +1,4 @@
+import 'package:cine_book/theme/app_colors.dart';
 import 'package:cine_book/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -12,8 +13,8 @@ class AppTextButton extends StatelessWidget {
     return TextButton(
       onPressed: onPressed,
       style: TextButton.styleFrom(
-        foregroundColor: const Color(0xFFA6EAFB),
-        minimumSize: const Size.fromHeight(36),
+        foregroundColor: AppColors.accent,
+        minimumSize: const Size.fromHeight(48),
         textStyle: AppTextStyles.button,
       ),
       child: Text(label),

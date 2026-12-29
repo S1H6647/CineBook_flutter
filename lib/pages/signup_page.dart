@@ -73,10 +73,10 @@ class _SignupPageState extends State<SignupPage> {
           children: [
             Text(
               'Create account',
-              style: AppTextStyles.appBarTitle,
+              style: AppTextStyles.heading,
             ),
             Text(
-              'Subtitle',
+              'Join CineBook',
               style: AppTextStyles.appBarSubtitle,
             ),
           ],
@@ -88,7 +88,7 @@ class _SignupPageState extends State<SignupPage> {
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(22, 24, 22, 24),
+                padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [

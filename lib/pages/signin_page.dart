@@ -57,7 +57,7 @@ class _SigninPageState extends State<SigninPage> {
           children: [
             Expanded(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(16, 56, 16, 24),
+                padding: const EdgeInsets.fromLTRB(20, 48, 20, 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -65,7 +65,7 @@ class _SigninPageState extends State<SigninPage> {
                     const SizedBox(height: 24),
                     const Text(
                       'Welcome back',
-                      style: AppTextStyles.display,
+                      style: AppTextStyles.heading,
                     ),
                     const SizedBox(height: 12),
                     const Text(
@@ -82,13 +82,23 @@ class _SigninPageState extends State<SigninPage> {
                     ),
                     AppTextField(
                       controller: _password,
-                      icon: Icons.check,
+                      icon: Icons.lock_outline,
                       hint: 'Password',
                       obscure: true,
                       error: _model.passwordError,
                     ),
                     const SizedBox(height: 4),
-                    AppTextButton(label: 'Forgot password?', onPressed: () {}),
+                    AppTextButton(
+                      label: 'Forgot password?',
+                      onPressed: () =>
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Password recovery is unavailable in this demo.',
+                              ),
+                            ),
+                          ),
+                    ),
                     const SizedBox(height: 14),
                     AppButton(label: 'Log in', onPressed: _submit),
                     const SizedBox(height: 14),
