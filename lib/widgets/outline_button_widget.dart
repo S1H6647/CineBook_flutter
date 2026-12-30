@@ -1,5 +1,3 @@
-import 'package:cine_book/theme/app_colors.dart';
-import 'package:cine_book/theme/app_text_styles.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AppOutlineButton extends StatelessWidget {
@@ -12,13 +10,7 @@ class AppOutlineButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return OutlinedButton(
       onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        foregroundColor: AppColors.text,
-        minimumSize: const Size.fromHeight(54),
-        side: const BorderSide(color: Color(0x59F5F6FC)),
-        textStyle: AppTextStyles.button,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
-      ),
+      style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(54)),
       child: Text(label),
     );
   }
