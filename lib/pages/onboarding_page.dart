@@ -71,7 +71,6 @@ class _OnboardingPageState extends State<OnboardingPage> {
         statusBarColor: Colors.transparent,
       ),
       child: Scaffold(
-        backgroundColor: AppColors.bg,
         body: Stack(
           fit: StackFit.expand,
           children: [

@@ -1,5 +1,4 @@
 import 'package:cine_book/pages/main_navigation_page.dart';
-import 'package:cine_book/theme/app_colors.dart';
 import 'package:cine_book/theme/app_text_styles.dart';
 import 'package:cine_book/models/signin_model.dart';
 import 'package:cine_book/pages/signup_page.dart';
@@ -51,7 +50,6 @@ class _SigninPageState extends State<SigninPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.bg,
       body: SafeArea(
         child: Column(
           children: [
@@ -151,7 +149,7 @@ class _OrDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        const Expanded(child: Divider(color: AppColors.line, height: 1)),
+        const Expanded(child: Divider(height: 1)),
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 12),
           child: Text(
@@ -159,7 +157,7 @@ class _OrDivider extends StatelessWidget {
             style: AppTextStyles.caption,
           ),
         ),
-        const Expanded(child: Divider(color: AppColors.line, height: 1)),
+        const Expanded(child: Divider(height: 1)),
       ],
     );
   }

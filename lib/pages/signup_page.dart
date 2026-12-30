@@ -1,5 +1,4 @@
 import 'package:cine_book/pages/main_navigation_page.dart';
-import 'package:cine_book/theme/app_colors.dart';
 import 'package:cine_book/theme/app_text_styles.dart';
 import 'package:cine_book/models/signup_model.dart';
 import 'package:cine_book/widgets/button_widget.dart';
@@ -54,26 +53,19 @@ class _SignupPageState extends State<SignupPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.bg,
       appBar: AppBar(
-        backgroundColor: AppColors.bg,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        centerTitle: true,
         toolbarHeight: 88,
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
           icon: const Icon(
             Icons.arrow_back_ios_new,
             size: 18,
-            color: AppColors.text,
           ),
         ),
         title: const Column(
           children: [
             Text(
               'Create account',
-              style: AppTextStyles.heading,
             ),
             Text(
               'Join CineBook',
